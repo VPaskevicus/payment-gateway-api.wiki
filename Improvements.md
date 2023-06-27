@@ -15,3 +15,5 @@
 - Build the CD part of the pipeline to deploy the application to chosen hosting infrastructure.
 - Add resource provisioning pipeline to create application resources like ApplicationInsights, Keyvault, TrafficManager, Dashboard, etc.
 - Add multiple environments CI/CD pipeline to support performance testing, end-to-end testing, production deployments
+## Other
+- Add a C4 diagram to visualize different architecture designs for the payment process 
