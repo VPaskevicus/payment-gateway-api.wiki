@@ -36,8 +36,8 @@ CardDetails
 |      expirationYear|          int| Required, numeric with a length of 4, starting from the current year 
 |        securityCode|          int| Required, range between 100 and 999
 
-# Responses
-## 200 OK - RESPONSE BODY
+## Responses
+### 200 OK - RESPONSE BODY
 ```
 {
     "payment": {
@@ -53,7 +53,7 @@ CardDetails
 |                 002|             Approved| The transaction to be processed
 |                 003|             Declined| The payment is declined 
 
-## 400 Bad Request - RESPONSE BODY
+### 400 Bad Request - RESPONSE BODY
 ```
 {
     "title": "One or more validation errors occurred.",
@@ -71,7 +71,7 @@ CardDetails
     ]
 }
 ```
-## 500 Internal Server Error - RESPONSE BODY
+### 500 Internal Server Error - RESPONSE BODY
 ```
 {
     "type": "https://tools.ietf.org/html/rfc7231#section-6.6.1",
@@ -81,10 +81,10 @@ CardDetails
 }
 ```
 
-# Get Payment Details
+## Get Payment Details
 GET https://api.checkout.com/payment/4ac61dd6-4a9f-4f7d-8385-0263ad2d0123
 
-## 200 OK - RESPONSE BODY
+### 200 OK - RESPONSE BODY
 ```
 {
     "payment": {
@@ -104,7 +104,7 @@ GET https://api.checkout.com/payment/4ac61dd6-4a9f-4f7d-8385-0263ad2d0123
     }
 }
 ```
-## 404 Not Found - RESPONSE BODY
+### 404 Not Found - RESPONSE BODY
 ```
 {
     "type": "https://tools.ietf.org/html/rfc7231#section-6.5.4",
@@ -113,7 +113,7 @@ GET https://api.checkout.com/payment/4ac61dd6-4a9f-4f7d-8385-0263ad2d0123
     "traceId": "00-7a94f00664a5fd2119611fb655c5549c-6b32cc1a6f86ce25-00"
 }
 ```
-## 500 Internal Server Error - RESPONSE BODY
+### 500 Internal Server Error - RESPONSE BODY
 ```
 {
     "type": "https://tools.ietf.org/html/rfc7231#section-6.6.1",
