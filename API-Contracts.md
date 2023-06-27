@@ -45,7 +45,8 @@ CardDetails
 |                 002|             Approved| The transaction to be processed
 |                 003|             Declined| The payment is declined 
 
-### 200 OK - RESPONSE BODY
+### 200 OK
+RESPONSE BODY
 ```
 {
     "payment": {
@@ -55,7 +56,19 @@ CardDetails
 }
 ```
 
-### 400 Bad Request - RESPONSE BODY
+### 401 Unauthorized
+RESPONSE BODY
+```
+{
+    "type": "https://tools.ietf.org/html/rfc7235#section-3.1",
+    "title": "Unauthorized",
+    "status": 401,
+    "traceId": "00-2e5a3bc2fbf53b128cfb8f5abaab9759-de26c2b86399879c-00"
+}
+```
+
+### 400 Bad Request
+RESPONSE BODY
 ```
 {
     "title": "One or more validation errors occurred.",
@@ -73,7 +86,8 @@ CardDetails
     ]
 }
 ```
-### 500 Internal Server Error - RESPONSE BODY
+### 500 Internal Server Error
+RESPONSE BODY
 ```
 {
     "type": "https://tools.ietf.org/html/rfc7231#section-6.6.1",
@@ -86,7 +100,8 @@ CardDetails
 # Get Payment Details
 GET https://api.checkout.com/payment/4ac61dd6-4a9f-4f7d-8385-0263ad2d0123
 ## Responses
-### 200 OK - RESPONSE BODY
+### 200 OK
+RESPONSE BODY
 ```
 {
     "payment": {
@@ -106,7 +121,20 @@ GET https://api.checkout.com/payment/4ac61dd6-4a9f-4f7d-8385-0263ad2d0123
     }
 }
 ```
-### 404 Not Found - RESPONSE BODY
+
+### 401 Unauthorized
+RESPONSE BODY
+```
+{
+    "type": "https://tools.ietf.org/html/rfc7235#section-3.1",
+    "title": "Unauthorized",
+    "status": 401,
+    "traceId": "00-2e5a3bc2fbf53b128cfb8f5abaab9759-de26c2b86399879c-00"
+}
+```
+
+### 404 Not Found
+RESPONSE BODY
 ```
 {
     "type": "https://tools.ietf.org/html/rfc7231#section-6.5.4",
@@ -115,7 +143,8 @@ GET https://api.checkout.com/payment/4ac61dd6-4a9f-4f7d-8385-0263ad2d0123
     "traceId": "00-7a94f00664a5fd2119611fb655c5549c-6b32cc1a6f86ce25-00"
 }
 ```
-### 500 Internal Server Error - RESPONSE BODY
+### 500 Internal Server Error
+RESPONSE BODY
 ```
 {
     "type": "https://tools.ietf.org/html/rfc7231#section-6.6.1",
@@ -127,15 +156,24 @@ GET https://api.checkout.com/payment/4ac61dd6-4a9f-4f7d-8385-0263ad2d0123
 
 # Registration
 GET https://api.checkout.com/register
-
+## Request
 ### Request properties and validation requirement
-CreatePaymentRequest
+RegistrationRequest
 |           Property |        Type |                   Validation Requirement |
 |-------------------:|------------:|------------------------------------------|
 |            username|       string| Required
 |            password|       string| Required
 
-### 201 Created - RESPONSE BODY
+### REQUEST BODY (required)
+```
+{
+    "userName": "vpaskevicus",
+    "passwdord": "123456"
+}
+```
+## Responses
+### 201 Created
+RESPONSE BODY
 ```
 {
     "username": "vpaskevicus",
@@ -143,7 +181,8 @@ CreatePaymentRequest
 }
 ```
 
-### 400 Bad Request - RESPONSE BODY
+### 400 Bad Request
+RESPONSE BODY
 ```
 {
     "type": "https://tools.ietf.org/html/rfc7231#section-6.5.1",
@@ -158,7 +197,8 @@ CreatePaymentRequest
 }
 ```
 
-## 500 Internal Server Error - RESPONSE BODY
+### 500 Internal Server Error
+RESPONSE BODY
 ```
 {
     "type": "https://tools.ietf.org/html/rfc7231#section-6.6.1",
@@ -166,3 +206,68 @@ CreatePaymentRequest
     "status": 500,
     "traceId": "00-da2ad4e61bf497a7e14707366f27a184-af0a772788002d0c-00"
 }
+```
+
+# Authentication
+GET https://api.checkout.com/authenticate
+## Request
+### Request properties and validation requirement
+RegistrationRequest
+|           Property |        Type |                   Validation Requirement |
+|-------------------:|------------:|------------------------------------------|
+|            username|       string| Required
+|            password|       string| Required
+
+### REQUEST BODY (required)
+```
+{
+    "userName": "vpaskevicus",
+    "passwdord": "123456"
+}
+```
+## Responses
+### 200 OK
+RESPONSE BODY
+```
+{
+    "token": "authenticationTokenSfHDshdajs"
+}
+```
+
+### 401 Unauthorized
+RESPONSE BODY
+```
+{
+    "type": "https://tools.ietf.org/html/rfc7235#section-3.1",
+    "title": "Unauthorized",
+    "status": 401,
+    "traceId": "00-2e5a3bc2fbf53b128cfb8f5abaab9759-de26c2b86399879c-00"
+}
+```
+
+### 400 Bad Request
+RESPONSE BODY
+```
+{
+    "type": "https://tools.ietf.org/html/rfc7231#section-6.5.1",
+    "title": "One or more validation errors occurred.",
+    "status": 400,
+    "traceId": "00-89015644ce0397ef58c90f934e4769d2-1851e56cdadfe92d-00",
+    "errors": {
+        "Password": [
+            "The Password field is required."
+        ]
+    }
+}
+```
+
+### 500 Internal Server Error
+RESPONSE BODY
+```
+{
+    "type": "https://tools.ietf.org/html/rfc7231#section-6.6.1",
+    "title": "An error occurred while processing your request.",
+    "status": 500,
+    "traceId": "00-da2ad4e61bf497a7e14707366f27a184-af0a772788002d0c-00"
+}
+```
