@@ -4,7 +4,8 @@
 - Integrate third-party logging to monitor application metrics
 - Extend user data store to keep additional information about the user  
 - Create a custom request validator using a filter class that is mapped to the attribute used on a specific controller endpoint
-- Add a correlation id header that will allow tracking of the request lifecycle throughout multiple components 
+- Add a correlation id header that will allow tracking of the request lifecycle throughout multiple components
+- Add more appropriate request validation logic for username and password
 ## Tests
 - Add other types of tests like Sanity, Integration, and Functional
 - Add a simple performance test that targets the endpoint (Jmeter, Taurus)
