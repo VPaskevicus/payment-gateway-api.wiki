@@ -1,6 +1,14 @@
 
 ## Purpose
 The Payment Gateway API allows a merchant to offer a way for their shoppers to pay for their product. The API also allows retrieving details of previously made payments.
+
+## Assumptions
+- Merchant is able to submit a single payment request for a transaction between merchant and shopper.
+- Payment requests can be created via any merchant account as long as the merchant id is present.
+- The request will contain only the shopper's card details and will rely on that given the merchant id acquiring bank will fetch the merchant's active cart to process the payment transaction.
+- Users have to register before retrieving the authentication token in order to create a payment and get the payment details.
+- Any user can access any payment details as long as they have the payment id.
+
 ## Deliverables checklist
 ### Main requirements
 - [x] Request validation
